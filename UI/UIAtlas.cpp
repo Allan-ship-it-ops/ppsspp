@@ -217,7 +217,7 @@ static const ImageMeta g_uiImageIDs[] = {
 static std::string PNGNameFromID(std::string_view id) {
 	std::string output;
 	output.reserve(id.size() + 3);
-	for (int i = 1; i < id.size(); i++) {
+	for (int i = 2; i < id.size(); i++) {
 		output.push_back((char)tolower(id[i]));
 	}
 	output.append(".png");
