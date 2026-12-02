@@ -137,13 +137,17 @@ INFO_LOG(Log::System, "THEME DEBUG: Arquivo carregado: %s | VFS: %d | File: %d",
 			for (size_t i = 0; i < ini.Sections().size(); i++) {
 				Section &section = *(ini.Sections()[i].get());
 
-				if (section.name().empty()) {
-					continue;
-				}
+				if (section.name().empty()) continue;
 
-				ThemeInfo info;
-				info.name = section.name();
-				section.Get("Name", &info.name);
+INFO_LOG(Log::System, "THEME DEBUG: Secao encontrada: %s",
+    section.name().c_str());
+
+ThemeInfo info;
+info.name = section.name();
+section.Get("Name", &info.name);
+
+INFO_LOG(Log::System, "THEME DEBUG: Nome do tema: %s",
+    info.name.c_str());
 
 				section.Get("ItemStyleFg", &info.uItemStyleFg);
 				section.Get("ItemStyleBg", &info.uItemStyleBg);
