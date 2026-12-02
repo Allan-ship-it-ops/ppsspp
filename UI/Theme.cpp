@@ -274,7 +274,7 @@ const UI::Theme *GetTheme() {
 
 void ReloadAllThemeInfo() {
 	std::vector<Path> directories;
-	directories.push_back(Path("themes"));  // For VFS
+	directories.push_back(Path("Themes"));  // For VFS
 	directories.push_back(GetSysDirectory(DIRECTORY_CUSTOM_THEMES));
 	LoadThemeInfo(directories);
 }
