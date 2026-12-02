@@ -72,7 +72,7 @@ jobs:
 
           unzip -Z1 "$APK" | grep -iE 'themes/|SilentHillIII|Default\.ini' || true
 
-          if unzip -Z1 "$APK" | grep -iq '^assets/themes/SilentHillIII\.ini$'; then
+          if unzip -Z1 "$APK" | grep -iq '^(assets/)themes/SilentHillIII\.ini$'; then
             echo "RESULTADO: SilentHillIII.ini ENCONTRADO."
           else
             echo "RESULTADO: SilentHillIII.ini NÃO ENCONTRADO no caminho esperado."
