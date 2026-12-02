@@ -85,6 +85,8 @@ static void LoadThemeInfo(const std::vector<Path> &directories) {
 			return;
 		}
 		themeInfos.push_back(info);
+		INFO_LOG(Log::System, "THEME DEBUG: Tema adicionado: %s | Total: %zu",
+    info.name.c_str(), themeInfos.size());
 	};
 
 	for (const auto &d : directories) {
