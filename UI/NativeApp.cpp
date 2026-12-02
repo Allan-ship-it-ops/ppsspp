@@ -1116,9 +1116,9 @@ bool NativeInitGraphics(GraphicsContext *graphicsContext) {
 	ui_draw2d.SetFontAtlas(GetFontAtlas());
 
 	uiContext = new UIContext();
+	UpdateTheme();
 	uiContext->SetTheme(GetTheme());
 	uiContext->SetAtlasProvider(&AtlasProvider);
-	UpdateTheme();
 
 	ui_draw2d.Init(g_draw, texColorPipeline);
 
