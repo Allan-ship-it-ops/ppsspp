@@ -1596,7 +1596,7 @@ static constexpr ConfigSetting upgradeSettings[] = {
 };
 
 static constexpr ConfigSetting themeSettings[] = {
-	ConfigSetting("ThemeName", SETTING(g_Config, sThemeName), "SilentHillIII", CfgFlag::DEFAULT),
+	ConfigSetting("ThemeName", SETTING(g_Config, sThemeName), "Silent Hill III", CfgFlag::DEFAULT),
 };
 
 static constexpr ConfigSetting vrSettings[] = {
