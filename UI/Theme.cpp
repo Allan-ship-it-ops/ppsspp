@@ -116,9 +116,14 @@ static void LoadThemeInfo(const std::vector<Path> &directories) {
 				path = Path(path.ToString().substr(7));
 			}
 
-			if (ini.LoadFromVFS(g_VFS, name.ToString()) || ini.Load(f.fullName)) {
-				success = true;
-			}
+			bool loadedVFS = ini.LoadFromVFS(g_VFS, name.ToString());
+bool loadedFile = false;
+
+if (!loadedVFS) {
+    loadedFile = ini.Load(f.fullName);
+}
+
+success = loadedVFS || loadedFile;
 
 			if (!success)
 				continue;
