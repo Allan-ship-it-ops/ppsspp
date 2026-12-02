@@ -125,8 +125,13 @@ if (!loadedVFS) {
 
 success = loadedVFS || loadedFile;
 
-			if (!success)
-				continue;
+			if (!success) {
+    INFO_LOG(Log::System, "THEME DEBUG: Falha ao carregar: %s", f.fullName.c_str());
+    continue;
+}
+
+INFO_LOG(Log::System, "THEME DEBUG: Arquivo carregado: %s | VFS: %d | File: %d",
+    f.fullName.c_str(), loadedVFS, loadedFile);
 
 			// Alright, let's loop through the sections and see if any is a theme.
 			for (size_t i = 0; i < ini.Sections().size(); i++) {
