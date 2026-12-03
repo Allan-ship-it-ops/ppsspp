@@ -296,9 +296,13 @@ void ReloadAllThemeInfo() {
 }
 
 std::vector<std::string> GetThemeInfoNames() {
-	std::vector<std::string> names;
-	for (const auto &info : themeInfos) {
-		names.push_back(info.name);
-	}
-	return names;
+    std::vector<std::string> names;
+
+    names.push_back("DEBUG: Temas carregados = " + std::to_string(themeInfos.size()));
+
+    for (const auto &info : themeInfos) {
+        names.push_back("DEBUG: " + info.name);
+    }
+
+    return names;
 }
